@@ -30,7 +30,7 @@ public class Pet {
 		petService.save(pet);
 		return ResponseEntity.ok().build();
 	}
-	@PreAuthorize("hasAnyRole('VET','VET_TECH','IT_ADMIN')")
+	@PreAuthorize("hasAnyRole('VETERINARIAN','VET_TECH','IT_ADMIN')")
 	@GetMapping("/{petId}")
 	public ResponseEntity<PetResponse> getPetById(@PathVariable UUID petId) {
 		ca.vetClinic.domain.model.Pet pet = petService.findByPetId(petId);
@@ -46,7 +46,7 @@ public class Pet {
 				pet.getBreed(), pet.getGender(), pet.getBirthDate())).toList();
 		return ResponseEntity.status(HttpStatus.OK).body(petResponseList);
 	}
-	@PreAuthorize("hasAnyRole('VET','IT_ADMIN')")
+	@PreAuthorize("hasAnyRole('VETERINARIAN','IT_ADMIN')")
 	@GetMapping
 	public ResponseEntity<List<PetResponse>> getAllPets() {
 		List<ca.vetClinic.domain.model.Pet> pets = petService.findAll();
@@ -54,8 +54,8 @@ public class Pet {
 				pet.getBreed(), pet.getGender(), pet.getBirthDate())).toList();
 		return ResponseEntity.status(HttpStatus.OK).body(petResponseList);
 	}
-	@PreAuthorize("hasAnyRole('VET','VET_TECH','IT_ADMIN')")
-	@GetMapping("/email")
+	@PreAuthorize("hasAnyRole('VETERINARIAN','VET_TECH','IT_ADMIN')")
+	@GetMapping("/email/{email}")
 	public ResponseEntity<List<PetResponse>> getPetsForSpecificUser(@PathVariable String email) {
 		List<ca.vetClinic.domain.model.Pet> pets = petService.findAllByOwnerEmail(email);
 		List<PetResponse> petResponseList = pets.stream().map(pet -> new PetResponse(pet.getName(), pet.getSpecies(),
@@ -64,7 +64,7 @@ public class Pet {
 	}
 
 	@PatchMapping("/{petId}")
-	@PreAuthorize("hasAnyRole('VET','VET_TECH','IT_ADMIN')")
+	@PreAuthorize("hasAnyRole('VETERINARIAN','VET_TECH','IT_ADMIN')")
 	public ResponseEntity<Void> updatePetAsStaff(@PathVariable UUID petId, @RequestBody UpdatePetCmd cmd) {
 		petService.update(petId, cmd);
 		return ResponseEntity.ok().build();
