@@ -7,5 +7,4 @@ import java.util.UUID;
 public interface IdempotencyKeyRepository {
 	void save(IdempotencyKey idempotencyKey);
 
-	IdempotencyKey findById(UUID id);
 }

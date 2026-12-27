@@ -18,6 +18,7 @@ logs/
 
 ### spring boot ####
 application-dev.yml
+config.env
 
 ### STS ###
 .apt_generated
