@@ -4,3 +4,4 @@ DELETE FROM time_slots;
 DELETE FROM users;
 DELETE FROM employees;
 DELETE FROM accounts;
+DELETE FROM idempotency_keys;
