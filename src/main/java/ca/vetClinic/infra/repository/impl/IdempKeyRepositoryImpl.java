@@ -8,16 +8,15 @@ import ca.vetClinic.infra.repository.jpa.IdempKeyJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-import java.util.UUID;
 @Repository
 @RequiredArgsConstructor
 public class IdempKeyRepositoryImpl implements IdempotencyKeyRepository {
 	private final IdempKeyMapper mapper;
-	private final IdempKeyJpaRepository repository;
+	private final IdempKeyJpaRepository jpaRepository;
 	@Override
 	public void save(IdempotencyKey idempotencyKey) {
 		IdempotencyKeyEntity entity = mapper.toEntity(idempotencyKey);
-		repository.save(entity);
+		jpaRepository.save(entity);
 		idempotencyKey.setId(entity.getId());
 	}
 
