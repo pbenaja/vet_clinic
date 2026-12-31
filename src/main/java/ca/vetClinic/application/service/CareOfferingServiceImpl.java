@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @RequiredArgsConstructor
 @Service
@@ -19,6 +20,13 @@ public class CareOfferingServiceImpl implements CareOfferingService {
 				? careOfferingRepository.findByService(service)
 				: careOfferingRepository.findAll();
 		return careOfferings;
+	}
+
+	@Override
+	public CareOffering findById(UUID id) {
+		if (id == null)
+			throw new IllegalArgumentException("the id is null");
+		return careOfferingRepository.findById(id);
 	}
 
 }

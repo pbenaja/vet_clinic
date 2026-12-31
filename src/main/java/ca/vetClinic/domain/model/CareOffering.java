@@ -2,6 +2,7 @@ package ca.vetClinic.domain.model;
 
 import ca.vetClinic.domain.enumerator.CareService;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -9,11 +10,12 @@ public class CareOffering {
 	private UUID id;
 	private String name;
 	private String description;
-	private double price;
+	private BigDecimal price;
 	private int duration;
 	private CareService careService;
 
-	public CareOffering(UUID id, String name, String description, double price, int duration, CareService careService) {
+	public CareOffering(UUID id, String name, String description, BigDecimal price, int duration,
+			CareService careService) {
 		this.id = id;
 		this.name = name;
 		this.description = description;
@@ -46,11 +48,11 @@ public class CareOffering {
 		this.description = description;
 	}
 
-	public double getPrice() {
+	public BigDecimal getPrice() {
 		return price;
 	}
 
-	public void setPrice(double price) {
+	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
 
@@ -69,16 +71,20 @@ public class CareOffering {
 	public void setCareService(CareService careService) {
 		this.careService = careService;
 	}
+
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
-		return this.id.equals(((CareOffering) o).id);
+		}
+		return id != null && id.equals(((CareOffering) o).id);
 	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.id);
+		return Objects.hash(id);
 	}
 }
